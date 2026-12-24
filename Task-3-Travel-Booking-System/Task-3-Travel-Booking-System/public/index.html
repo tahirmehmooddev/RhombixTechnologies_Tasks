@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#102a43" />
+  <meta name="description"
+    content="Plan your next escape with TripNest. Explore demo flight and hotel options, save trips and manage reservations in one place." />
+  <title>TripNest — Find your next somewhere</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+  <script src="/app.js" defer></script>
+</head>
+
+<body>
+  <div class="announcement"><span class="announcement-dot"></span> Your next adventure starts here <span
+      class="announcement-divider">·</span> Explore with TripNest</div>
+
+  <header class="site-header">
+    <a class="brand" href="#home" aria-label="TripNest home">
+      <span class="brand-mark"><svg viewBox="0 0 38 38" aria-hidden="true">
+          <path
+            d="M5 20.5 31.4 5.8c1.1-.6 2.4.5 1.9 1.7L22.2 34c-.5 1.2-2.3 1-2.5-.3l-1.8-10.2L7.1 22.8c-1.2-.2-1.6-1.6-2.1-2.3Z"
+            fill="currentColor" />
+          <path d="m17.9 23.5 8.2-9.7" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" />
+        </svg></span>
+      <span>trip<span class="brand-accent">nest</span></span>
+    </a>
+
+    <nav class="desktop-nav" aria-label="Main navigation">
+      <a class="nav-link active" href="#home">Discover</a>
+      <a class="nav-link" href="#destinations">Destinations</a>
+      <button class="nav-link nav-button" id="myBookingsNav" type="button">My bookings</button>
+    </nav>
+
+    <div class="header-actions">
+      <button class="text-button" id="signInButton" type="button">Sign in</button>
+      <button class="primary-button header-cta" id="createAccountButton" type="button">Create account <span
+          aria-hidden="true">↗</span></button>
+      <button class="mobile-menu-button" id="mobileMenuButton" type="button" aria-label="Open menu"
+        aria-expanded="false"><span></span><span></span></button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-image"></div>
+      <div class="hero-scrim"></div>
+      <div class="hero-content page-width">
+        <div class="eyebrow light-eyebrow"><span class="eyebrow-line"></span> MAKE ROOM FOR THE EXTRAORDINARY</div>
+        <h1>Find your next<br /><em>somewhere.</em></h1>
+        <p class="hero-copy">A little less planning. A lot more looking forward.<br class="desktop-break" /> Discover
+          places worth the journey.</p>
+        <div class="hero-proof">
+          <div class="proof-avatars"><span>AM</span><span>JK</span><span>SA</span><span>+</span></div><span>Thoughtful
+            trips begin with a great plan</span>
+        </div>
+      </div>
+      <div class="hero-side-note"><span>01</span><span class="side-note-line"></span><span>GO SOMEWHERE NEW</span></div>
+    </section>
+
+    <section class="search-wrap page-width" aria-label="Search travel">
+      <div class="search-card">
+        <div class="search-heading-row">
+          <div>
+            <div class="eyebrow dark-eyebrow">LET THE JOURNEY BEGIN</div>
+            <h2>Where to next?</h2>
+          </div>
+          <div class="inventory-note"><span class="status-pulse"></span> Demo travel inventory</div>
+        </div>
+        <div class="search-tabs" role="tablist" aria-label="Search type">
+          <button class="search-tab active" data-search-type="flights" role="tab" aria-selected="true"
+            type="button"><span class="tab-icon">✈</span> Flights</button>
+          <button class="search-tab" data-search-type="hotels" role="tab" aria-selected="false" type="button"><span
+              class="tab-icon">⌂</span> Stays</button>
+        </div>
+
+        <search>
+          <form id="flightSearchForm" class="search-form" aria-label="Flight search">
+            <div class="field-block location-field" data-airport-field="from">
+              <label for="flightFrom">FROM</label>
+              <div class="field-inner">
+                <span class="field-symbol" aria-hidden="true">↗</span>
+                <input id="flightFrom" name="from" type="text" value="Dubai (DXB)" data-iata="DXB"
+                  placeholder="City, airport or IATA" role="combobox" aria-autocomplete="list" aria-expanded="false"
+                  aria-controls="flightFromListbox" autocomplete="off" autocorrect="off" autocapitalize="none"
+                  spellcheck="false" enterkeyhint="next" required />
+                <button class="airport-clear-btn" id="clearFlightFrom" type="button"
+                  aria-label="Clear departure airport"><span aria-hidden="true">×</span></button>
+                <span class="field-hint">Departure</span>
+              </div>
+              <div id="flightFromDropdown" class="airport-dropdown hidden" data-airport-dropdown="from">
+                <div id="flightFromHeader" class="airport-dropdown-header hidden"></div>
+                <div id="flightFromState" class="airport-dropdown-state hidden" role="status" aria-live="polite"></div>
+                <ul id="flightFromListbox" class="airport-listbox" role="listbox"
+                  aria-label="Departure airport options"></ul>
+              </div>
+            </div>
+            <button class="swap-button" id="swapAirports" type="button"
+              aria-label="Swap departure and destination airports">⇄</button>
+            <div class="field-block location-field" data-airport-field="to">
+              <label for="flightTo">TO</label>
+              <div class="field-inner">
+                <span class="field-symbol" aria-hidden="true">⌖</span>
+                <input id="flightTo" name="to" type="text" placeholder="Where to? (City, airport or IATA)"
+                  role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="flightToListbox"
+                  autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" enterkeyhint="next"
+                  required />
+                <button class="airport-clear-btn hidden" id="clearFlightTo" type="button"
+                  aria-label="Clear destination airport"><span aria-hidden="true">×</span></button>
+                <span class="field-hint">Destination</span>
+              </div>
+              <div id="flightToDropdown" class="airport-dropdown hidden" data-airport-dropdown="to">
+                <div id="flightToHeader" class="airport-dropdown-header hidden"></div>
+                <div id="flightToState" class="airport-dropdown-state hidden" role="status" aria-live="polite"></div>
+                <ul id="flightToListbox" class="airport-listbox" role="listbox"
+                  aria-label="Destination airport options"></ul>
+              </div>
+            </div>
+            <div class="field-block date-field"><label for="flightDate">DEPARTURE</label>
+              <div class="field-inner"><span class="field-symbol" aria-hidden="true">▦</span><input id="flightDate"
+                  name="date" type="date" required /></div>
+            </div>
+            <div class="field-block people-field"><label for="travellers">TRAVELLERS</label>
+              <div class="field-inner"><span class="field-symbol" aria-hidden="true">♙</span><select id="travellers"
+                  name="travellers">
+                  <option value="1">1 traveller</option>
+                  <option value="2" selected>2 travellers</option>
+                  <option value="3">3 travellers</option>
+                  <option value="4">4 travellers</option>
+                  <option value="5">5 travellers</option>
+                  <option value="6">6 travellers</option>
+                </select></div>
+            </div>
+            <button class="search-submit" type="submit"><span>Search flights</span><span class="search-arrow"
+                aria-hidden="true">↗</span></button>
+          </form>
+          <p id="flightValidationMessage" class="flight-validation-message hidden" role="status" aria-live="polite"></p>
+
+          <form id="hotelSearchForm" class="search-form hotel-form hidden" aria-label="Stay search">
+            <div class="field-block location-field hotel-city-field"><label for="hotelCity">DESTINATION</label>
+              <div class="field-inner"><span class="field-symbol" aria-hidden="true">⌖</span><input id="hotelCity"
+                  name="city" list="cityOptions" placeholder="City or country" autocomplete="off" required /><span
+                  class="field-hint">Where are you staying?</span></div>
+            </div>
+            <datalist id="cityOptions">
+              <option value="Islamabad">
+              <option value="Lahore">
+              <option value="Karachi">
+              <option value="Skardu">
+              <option value="Hunza">
+              <option value="Dubai">
+              <option value="Abu Dhabi">
+              <option value="Sharjah">
+              <option value="Istanbul">
+              <option value="Paris">
+              <option value="London">
+              <option value="Singapore">
+              <option value="Kuala Lumpur">
+              <option value="Bangkok">
+              <option value="Maldives">
+            </datalist>
+            <div class="field-block date-field"><label for="checkIn">CHECK IN</label>
+              <div class="field-inner"><span class="field-symbol" aria-hidden="true">▦</span><input id="checkIn"
+                  name="checkIn" type="date" required /></div>
+            </div>
+            <div class="field-block date-field"><label for="checkOut">CHECK OUT</label>
+              <div class="field-inner"><span class="field-symbol" aria-hidden="true">▦</span><input id="checkOut"
+                  name="checkOut" type="date" required /></div>
+            </div>
+            <div class="field-block people-field"><label for="hotelGuests">GUESTS</label>
+              <div class="field-inner"><span class="field-symbol" aria-hidden="true">♙</span><select id="hotelGuests"
+                  name="guests">
+                  <option value="1">1 guest</option>
+                  <option value="2" selected>2 guests</option>
+                  <option value="3">3 guests</option>
+                  <option value="4">4 guests</option>
+                  <option value="5">5 guests</option>
+                  <option value="6">6 guests</option>
+                </select></div>
+            </div>
+            <button class="search-submit" type="submit"><span>Find a stay</span><span class="search-arrow"
+                aria-hidden="true">↗</span></button>
+          </form>
+        </search>
+        <p class="search-footnote"><span>✦</span> This student project uses sample listings and fares. No real ticket or
+          hotel room is issued.</p>
+      </div>
+    </section>
+
+    <section class="results-section page-width hidden" id="resultsSection" aria-live="polite">
+      <div class="section-topline">
+        <div>
+          <div class="eyebrow dark-eyebrow">YOUR SEARCH RESULTS</div>
+          <h2 id="resultsTitle">Good things are out there.</h2>
+          <p id="resultsSubtitle" class="section-subtitle"></p>
+        </div><button class="outline-button" id="clearResults" type="button">Clear results <span>×</span></button>
+      </div>
+      <div id="resultsList" class="results-list"></div>
+    </section>
+
+    <section class="destinations-section page-width" id="destinations">
+      <div class="section-topline destinations-heading">
+        <div>
+          <div class="eyebrow dark-eyebrow">A WORLD OF POSSIBILITIES</div>
+          <h2>Places with a pull.</h2>
+          <p class="section-subtitle">A few ideas to get your imagination moving.</p>
+        </div><a class="quiet-link" href="#home">Explore all destinations <span>↗</span></a>
+      </div>
+      <div class="destination-grid" id="destinationGrid">
+        <article class="destination-card skeleton-card"></article>
+        <article class="destination-card skeleton-card"></article>
+        <article class="destination-card skeleton-card"></article>
+      </div>
+    </section>
+
+    <section class="manifesto-section">
+      <div class="manifesto-inner page-width">
+        <div class="manifesto-copy">
+          <div class="eyebrow light-eyebrow"><span class="eyebrow-line"></span> THE TRIPNEST WAY</div>
+          <h2>Travel should feel<br />like <em>you.</em></h2>
+          <p>Whether it’s a weekend away or a long-awaited adventure, the best journeys start with choices that feel
+            right. Keep your plans together and make space for the good part.</p><a class="manifesto-link"
+            href="#home">Start planning <span>↗</span></a>
+        </div>
+        <div class="manifesto-art">
+          <div class="art-ring ring-one"></div>
+          <div class="art-ring ring-two"></div>
+          <div class="art-orbit"></div>
+          <div class="art-stamp">GO<br />BEYOND<br />ORDINARY</div>
+          <div class="art-small-label">TRAVEL NOTES · VOL. 01</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="benefits-section page-width">
+      <div class="eyebrow dark-eyebrow">A BETTER WAY TO GET THERE</div>
+      <h2>Thoughtful from search<br class="desktop-break" /> to suitcase.</h2>
+      <div class="benefit-grid">
+        <article class="benefit-card"><span class="benefit-number">01</span>
+          <div class="benefit-icon">⌕</div>
+          <h3>Find your fit</h3>
+          <p>Explore sample flight and stay options in one simple, friendly place.</p>
+        </article>
+        <article class="benefit-card"><span class="benefit-number">02</span>
+          <div class="benefit-icon">✧</div>
+          <h3>Keep it together</h3>
+          <p>Save your demo reservations and find your trip details in one account.</p>
+        </article>
+        <article class="benefit-card"><span class="benefit-number">03</span>
+          <div class="benefit-icon">↗</div>
+          <h3>Go with confidence</h3>
+          <p>Clear trip information and a calm booking flow, without the clutter.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="cta-section page-width">
+      <div class="cta-card">
+        <div>
+          <div class="eyebrow light-eyebrow"><span class="eyebrow-line"></span> READY WHEN YOU ARE</div>
+          <h2>Somewhere is<br /><em>waiting.</em></h2>
+          <p>Make a little plan. Give yourself something to look forward to.</p>
+        </div><button class="cta-circle" id="ctaSearchButton" type="button" aria-label="Start searching">↗</button>
+        <div class="cta-decoration">TN <span>·</span> 001</div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-main page-width"><a class="brand footer-brand" href="#home"><span class="brand-mark"><svg
+            viewBox="0 0 38 38" aria-hidden="true">
+            <path
+              d="M5 20.5 31.4 5.8c1.1-.6 2.4.5 1.9 1.7L22.2 34c-.5 1.2-2.3 1-2.5-.3l-1.8-10.2L7.1 22.8c-1.2-.2-1.6-1.6-2.1-2.3Z"
+              fill="currentColor" />
+            <path d="m17.9 23.5 8.2-9.7" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" />
+          </svg></span><span>trip<span class="brand-accent">nest</span></span></a>
+      <p>Find your next somewhere.</p>
+      <div class="footer-links"><a href="#home">Discover</a><a href="#destinations">Destinations</a><button
+          id="footerBookings" type="button">My bookings</button></div>
+    </div>
+    <div class="footer-bottom page-width"><span>© <span id="currentYear"></span> TripNest. A travel booking web
+        development project.</span><span class="demo-footer-note">Demo experience · No real reservations</span></div>
+  </footer>
+
+  <dialog class="auth-dialog" id="authDialog" aria-labelledby="authTitle">
+    <button class="dialog-close" id="closeAuthDialog" type="button" aria-label="Close dialog">×</button>
+    <div class="dialog-brand"><span class="brand-mark"><svg viewBox="0 0 38 38" aria-hidden="true">
+          <path
+            d="M5 20.5 31.4 5.8c1.1-.6 2.4.5 1.9 1.7L22.2 34c-.5 1.2-2.3 1-2.5-.3l-1.8-10.2L7.1 22.8c-1.2-.2-1.6-1.6-2.1-2.3Z"
+            fill="currentColor" />
+        </svg></span> trip<span class="brand-accent">nest</span></div>
+    <div class="eyebrow dark-eyebrow">YOUR TRIPS, IN ONE PLACE</div>
+    <h2 id="authTitle">Welcome back.</h2>
+    <p class="dialog-intro" id="authIntro">Sign in to keep your plans close.</p>
+    <div class="auth-switch"><button class="auth-switch-button active" data-auth-mode="login" type="button">Sign
+        in</button><button class="auth-switch-button" data-auth-mode="register" type="button">Create account</button>
+    </div>
+    <form id="authForm" class="auth-form">
+      <div class="auth-name-row hidden" id="authNameRow"><label for="authName">Your name<input id="authName" type="text"
+            autocomplete="name" minlength="2" maxlength="70" /></label></div>
+      <label for="authEmail">Email address<input id="authEmail" type="email" autocomplete="email"
+          placeholder="you@example.com" required /></label>
+      <label for="authPassword">Password<input id="authPassword" type="password" autocomplete="current-password"
+          placeholder="At least 8 characters" minlength="8" required /></label>
+      <p class="form-message" id="authMessage" role="status"></p>
+      <button class="primary-button auth-submit" type="submit"><span id="authSubmitLabel">Sign
+          in</span><span>↗</span></button>
+    </form>
+    <p class="dialog-note">Demo account details are stored locally on this server. Use a test password, not one you use
+      elsewhere.</p>
+  </dialog>
+
+  <dialog class="bookings-dialog" id="bookingsDialog" aria-labelledby="bookingsTitle">
+    <button class="dialog-close" id="closeBookingsDialog" type="button" aria-label="Close dialog">×</button>
+    <div class="eyebrow dark-eyebrow">YOUR TRIP FOLDER</div>
+    <h2 id="bookingsTitle">My bookings</h2>
+    <p class="dialog-intro">Your saved demo reservations, all in one place.</p><button class="sign-out-link"
+      id="signOutButton" type="button">Sign out ↗</button>
+    <div id="bookingsContent" class="bookings-content"></div>
+  </dialog>
+
+  <div class="toast-region" id="toastRegion" aria-live="polite" aria-atomic="true"></div>
+</body>
+
+</html>

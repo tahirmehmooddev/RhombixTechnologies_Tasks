@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="TripNest destination landscape placeholder">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#163b47"/>
+      <stop offset="55%" stop-color="#2c6666"/>
+      <stop offset="100%" stop-color="#7dc9b0"/>
+    </linearGradient>
+    <linearGradient id="ridgeBack" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1c4750"/>
+      <stop offset="100%" stop-color="#102d3b"/>
+    </linearGradient>
+    <linearGradient id="ridgeFront" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#142d3a"/>
+      <stop offset="100%" stop-color="#0b2330"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#sky)"/>
+  <circle cx="610" cy="150" r="56" fill="#f0a58f" opacity="0.72"/>
+  <circle cx="610" cy="150" r="88" fill="#f0a58f" opacity="0.18"/>
+  <path d="M0 370 Q150 265 310 340 T620 305 T800 355 L800 600 L0 600 Z" fill="url(#ridgeBack)" opacity="0.88"/>
+  <path d="M0 445 Q190 365 390 430 T800 400 L800 600 L0 600 Z" fill="url(#ridgeFront)"/>
+  <path d="M90 485 Q400 455 710 495" fill="none" stroke="#9ad5be" stroke-width="2" stroke-opacity="0.35"/>
+</svg>
+
